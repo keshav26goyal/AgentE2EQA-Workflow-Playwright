@@ -1,10 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 
 const BASE_URL = 'https://www.saucedemo.com';
 const USERNAME = 'standard_user';
 const PASSWORD = 'secret_sauce';
 
-async function loginToApp(page) {
+async function loginToApp(page:Page) {
   await page.goto(BASE_URL);
   await page.locator('[data-test="username"]').fill(USERNAME);
   await page.locator('[data-test="password"]').fill(PASSWORD);
@@ -13,7 +13,7 @@ async function loginToApp(page) {
   await expect(page.locator('.inventory_list')).toBeVisible();
 }
 
-async function addProductsToCart(page, productSelectors: string[]) {
+async function addProductsToCart(page:Page, productSelectors: string[]) {
   for (const selector of productSelectors) {
     await page.locator(selector).click();
   }

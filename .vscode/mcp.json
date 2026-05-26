@@ -17,12 +17,12 @@
     },
 
     "github": {
-      "type": "http",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "headers": {
-        "Authorization": "Bearer ${input:github_mcp_pat}"
-      },
-    }
+  "type": "http",
+  "url": "https://api.githubcopilot.com/mcp/",
+  "headers": {
+    "Authorization": "${input:github_mcp_pat}"
+  }
+}
   },
   
   "inputs": []
